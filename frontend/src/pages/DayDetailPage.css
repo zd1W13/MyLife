@@ -1,0 +1,141 @@
+.day-detail-page {
+  width: min(800px, 94%);
+  margin: 30px auto;
+  padding: 20px;
+  align-self: flex-start;
+}
+
+.day-detail-page h1 {
+  font-size: 25px;
+  color: #6578b2;
+  margin-bottom: 10px;
+}
+
+.day-detail-demo {
+  color: #888;
+  font-size: 12px;
+  margin-bottom: 20px;
+}
+
+.day-detail-card {
+  background: white;
+  border-radius: 16px;
+  padding: 30px;
+  box-shadow: 0 4px 20px #00000012;
+}
+
+.day-detail-section {
+  margin-bottom: 30px;
+}
+
+.day-detail-section h2 {
+  color: #6578b2;
+  font-size: 18px;
+  border-bottom: 1px solid #e5e8f2;
+  padding-bottom: 10px;
+  margin-bottom: 15px;
+}
+
+.day-detail-schedule-list p {
+  display: flex;
+  gap: 24px;
+  padding: 10px 12px;
+  margin: 6px 0;
+  background: #f5f7fc;
+  border-radius: 6px;
+}
+
+.day-detail-empty {
+  color: #999;
+  font-size: 14px;
+}
+
+.day-detail-table-wrap {
+  overflow-x: auto;
+}
+
+.day-detail-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.day-detail-table th,
+.day-detail-table td {
+  padding: 12px 10px;
+  border-bottom: 1px solid #e5e8f2;
+  text-align: left;
+}
+
+.day-detail-table th {
+  background: #edf0fc;
+}
+
+.day-detail-amount {
+  text-align: right !important;
+  white-space: nowrap;
+}
+
+.day-detail-health p {
+  margin: 12px 0;
+  font-size: 14px;
+}
+
+.day-detail-diary {
+  width: 100%;
+  height: 130px;
+  padding: 15px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background: #fafbfe;
+  font-family: inherit;
+  font-size: 14px;
+  resize: vertical;
+}
+
+.day-detail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 25px;
+}
+
+.day-detail-edit,
+.day-detail-back {
+  padding: 12px 24px;
+  border-radius: 8px;
+  text-align: center;
+  text-decoration: none;
+}
+
+.day-detail-edit {
+  background: #6578b2;
+  color: white;
+}
+
+.day-detail-back {
+  background: #edf0fc;
+  color: #6578b2;
+}
+
+.day-detail-edit:hover {
+  background: #50639d;
+}
+
+.day-detail-back:hover {
+  background: #dce4fa;
+}
+
+@media (max-width: 600px) {
+  .day-detail-page {
+    padding: 8px;
+  }
+
+  .day-detail-card {
+    padding: 18px;
+  }
+
+  .day-detail-actions {
+    flex-direction: column;
+  }
+}

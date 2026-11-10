@@ -1,0 +1,19 @@
+
+# React
+frontend/node_modules/
+frontend/dist/
+frontend/.env
+frontend/.env.local
+
+# Spring Boot
+mylife-backend/target/
+mylife-backend/.settings/
+mylife-backend/src/main/resources/application.properties
+
+# Eclipse
+.metadata/
+
+# その他
+*.log
+*.sql
+.DS_Store

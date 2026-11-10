@@ -1,0 +1,178 @@
+.finance-page {
+  width: min(1000px, 96%);
+  margin: 30px auto;
+  padding: 20px;
+  align-self: flex-start;
+}
+
+.finance-page h1 {
+  color: #6578b2;
+  font-size: 26px;
+  margin-bottom: 25px;
+}
+
+/* 年月選択 */
+.finance-month {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 12px;
+}
+
+.finance-month label {
+  font-weight: bold;
+}
+
+.finance-month select {
+  padding: 10px 15px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  background: white;
+  font-size: 15px;
+}
+
+.finance-demo-note {
+  color: #888;
+  font-size: 12px;
+  margin-bottom: 22px;
+}
+
+/* 月間集計 */
+.finance-summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-bottom: 22px;
+}
+
+.finance-summary-card {
+  padding: 25px;
+  background: white;
+  border-radius: 14px;
+  box-shadow: 0 3px 12px #0000000a;
+  text-align: center;
+}
+
+.finance-summary-card h2 {
+  margin: 0 0 15px;
+  color: #6578b2;
+  font-size: 17px;
+}
+
+.finance-summary-card p {
+  margin: 0;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.finance-income {
+  color: #477bb5;
+}
+
+.finance-expense {
+  color: #d56b77;
+}
+
+/* 支出内訳と一覧 */
+.finance-card {
+  background: white;
+  padding: 25px;
+  margin-bottom: 22px;
+  border-radius: 14px;
+  box-shadow: 0 3px 12px #0000000a;
+}
+
+.finance-card h2 {
+  color: #6578b2;
+  font-size: 19px;
+  margin: 0 0 20px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #e5e8f2;
+}
+
+.finance-table-scroll {
+  overflow-x: auto;
+}
+
+.finance-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.finance-table th,
+.finance-table td {
+  padding: 13px 12px;
+  border-bottom: 1px solid #e5e8f2;
+  text-align: left;
+}
+
+.finance-table th {
+  background: #edf0fc;
+}
+
+.finance-table tr:hover td {
+  background: #f8f9fe;
+}
+
+.finance-number {
+  text-align: right !important;
+  white-space: nowrap;
+}
+
+.finance-table a {
+  color: #6578b2;
+  text-decoration: none;
+}
+
+.finance-table a:hover {
+  text-decoration: underline;
+}
+
+.finance-empty {
+  color: #999;
+  font-size: 14px;
+}
+
+/* TOPへ戻る */
+.finance-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 35px;
+}
+
+.finance-back {
+  display: inline-block;
+  padding: 12px 25px;
+  background: #6578b2;
+  color: white;
+  border-radius: 8px;
+  text-decoration: none;
+}
+
+.finance-back:hover {
+  background: #50639d;
+}
+
+@media (max-width: 700px) {
+  .finance-page {
+    padding: 8px;
+  }
+
+  .finance-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .finance-card {
+    padding: 15px;
+  }
+
+  .finance-table {
+    font-size: 12px;
+  }
+
+  .finance-table th,
+  .finance-table td {
+    padding: 9px 6px;
+  }
+}

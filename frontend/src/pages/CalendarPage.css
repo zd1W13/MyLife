@@ -1,0 +1,169 @@
+.month-calendar-page {
+  width: min(1200px, 96%);
+  margin: 30px auto;
+  padding: 20px;
+  align-self: flex-start;
+}
+
+.month-calendar-page h1 {
+  font-size: 26px;
+  color: #6578b2;
+  margin-bottom: 25px;
+}
+
+.month-calendar-card {
+  background: white;
+  padding: 25px;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px #00000012;
+}
+
+/* 年月と前月・翌月 */
+.month-calendar-navigation {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 25px;
+}
+
+.month-calendar-navigation h2 {
+  font-size: 22px;
+  margin: 0;
+}
+
+.month-calendar-navigation button {
+  background: #edf0fc;
+  color: #6578b2;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 18px;
+  cursor: pointer;
+}
+
+.month-calendar-navigation button:hover {
+  background: #dce4fa;
+}
+
+/* カレンダー全体 */
+.month-calendar-scroll {
+  overflow-x: auto;
+}
+
+.month-calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(120px, 1fr));
+  gap: 5px;
+  min-width: 840px;
+}
+
+.month-calendar-weekday {
+  text-align: center;
+  padding: 12px;
+  background: #edf0fc;
+  font-weight: bold;
+}
+
+.month-calendar-weekday.sunday,
+.month-calendar-date.sunday {
+  color: #df6774;
+}
+
+.month-calendar-weekday.saturday,
+.month-calendar-date.saturday {
+  color: #5684c6;
+}
+
+/* 日付のマス */
+.month-calendar-cell,
+.month-calendar-empty {
+  min-height: 145px;
+  border: 1px solid #e5e8f2;
+  border-radius: 7px;
+}
+
+.month-calendar-cell {
+  display: block;
+  background: #fff;
+  padding: 9px;
+  color: #333;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.month-calendar-cell:hover {
+  background: #f1f4fc;
+}
+
+.month-calendar-cell.current-day {
+  background: #eef2ff;
+  border: 2px solid #6578b2;
+}
+
+.month-calendar-empty {
+  background: #f8f9fc;
+}
+
+.month-calendar-date {
+  display: block;
+  text-align: center;
+  font-weight: bold;
+  margin-bottom: 12px;
+}
+
+/* 日付の中の予定 */
+.month-calendar-schedules {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.month-calendar-schedule {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  font-size: 12px;
+  padding: 5px;
+  border-radius: 5px;
+  background: #edf0fc;
+  color: #445a96;
+}
+
+/* TOPへ戻る */
+.month-calendar-footer {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 25px;
+}
+
+.month-calendar-back {
+  display: inline-block;
+  padding: 12px 24px;
+  border-radius: 8px;
+  background: #6578b2;
+  color: white;
+  text-decoration: none;
+}
+
+.month-calendar-back:hover {
+  background: #50639d;
+}
+
+@media (max-width: 700px) {
+  .month-calendar-page {
+    padding: 8px;
+  }
+
+  .month-calendar-card {
+    padding: 12px;
+  }
+
+  .month-calendar-navigation h2 {
+    font-size: 17px;
+  }
+
+  .month-calendar-navigation button {
+    padding: 8px;
+    font-size: 12px;
+  }
+}

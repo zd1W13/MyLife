@@ -1,0 +1,175 @@
+.home-page {
+  width: min(1100px, 96%);
+  margin: 30px auto;
+  padding: 24px;
+  align-self: flex-start;
+}
+
+.home-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.home-header h1 {
+  color: #6578b2;
+  margin: 0;
+}
+
+.home-nav {
+  display: flex;
+  gap: 20px;
+}
+
+.home-page a {
+  color: #6578b2;
+  text-decoration: none;
+}
+
+.home-page a:hover {
+  text-decoration: underline;
+}
+
+.home-page h2 {
+  font-size: 20px;
+  margin-bottom: 12px;
+}
+
+.demo-note {
+  color: #888;
+  font-size: 12px;
+}
+
+.home-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 24px;
+  margin-top: 24px;
+}
+
+.home-left,
+.home-right {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.home-card {
+  background: white;
+  padding: 22px;
+  border-radius: 14px;
+  box-shadow: 0 3px 12px #0000000a;
+}
+
+.home-card h3 {
+  color: #6578b2;
+  margin: 0 0 15px;
+  font-size: 18px;
+}
+
+.home-card p {
+  margin: 8px 0;
+  font-size: 14px;
+}
+
+.home-card h4 {
+  text-align: center;
+  margin: 12px 0 20px;
+}
+
+.home-link {
+  display: inline-block;
+  margin-top: 16px;
+  padding: 10px 16px;
+  background: #edf0fc;
+  border-radius: 8px;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px;
+  text-align: center;
+}
+
+.calendar-week {
+  padding: 10px 0;
+  font-weight: bold;
+  font-size: 13px;
+}
+
+.calendar-day {
+  padding: 13px 0;
+  background: #f5f7fc;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.calendar-day.today {
+  background: #dce4fa;
+  font-weight: bold;
+}
+
+@media (max-width: 700px) {
+  .home-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .home-page {
+    padding: 10px;
+  }
+}
+
+.home-nav button {
+  background: none;
+  border: none;
+  color: #6578b2;
+  font: inherit;
+  cursor: pointer;
+  padding: 0;
+}
+
+.home-nav button:hover {
+  text-decoration: underline;
+}
+
+/* 時間別の天気予報 */
+.home-hourly-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 5px;
+  margin-top: 12px;
+}
+
+.home-hourly-item {
+  min-width: 0;
+  padding: 10px 2px;
+  background: #f3f5fc;
+  border-radius: 8px;
+  text-align: center;
+  font-size: 11px;
+}
+
+.home-weather-icon {
+  font-size: 23px;
+  margin: 8px 0;
+}
+
+.home-weather-label {
+  font-size: 10px;
+  min-height: 28px;
+}
+
+.home-rain {
+  color: #5984c4;
+  font-size: 13px;
+  font-weight: bold;
+  margin-top: 5px;
+}
+
+.home-weather-source {
+  margin-top: 12px;
+  font-size: 11px;
+  color: #999;
+}
