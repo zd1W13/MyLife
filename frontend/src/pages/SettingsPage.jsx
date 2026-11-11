@@ -12,7 +12,7 @@ function SettingsPage() {
 
   // 路線を検索する都道府県
   const [railwayPrefecture, setRailwayPrefecture] = useState("");
-
+  const [railwaySearch, setRailwaySearch] = useState("");
   // MySQLから取得した路線一覧
   const [railwayLines, setRailwayLines] = useState([]);
 
@@ -303,21 +303,37 @@ function SettingsPage() {
               ))}
             </select>
           </div>
+          <div className="settings-field">
+            <label htmlFor="railwaySearch">路線名で検索</label>
 
+            <input
+              id="railwaySearch"
+              type="text"
+              placeholder="例：京成、中央、山手"
+              value={railwaySearch}
+              onChange={(e) => setRailwaySearch(e.target.value)}
+            />
+          </div>
           <div className="settings-lines">
-            {railwayLines.map((line) => (
-              <label key={line.railwayLineId}>
-                <input
-                  type="checkbox"
-                  value={line.railwayLineId}
-                  checked={selectedLines.some(
-                    (item) => item.railwayLineId === line.railwayLineId,
-                  )}
-                  onChange={handleLineChange}
-                />
-                {line.lineName}（{line.operatorName}）
-              </label>
-            ))}
+            {railwayLines
+              .filter((line) =>
+                `${line.lineName} ${line.operatorName}`
+                  .toLowerCase()
+                  .includes(railwaySearch.trim().toLowerCase()),
+              )
+              .map((line) => (
+                <label key={line.railwayLineId}>
+                  <input
+                    type="checkbox"
+                    value={line.railwayLineId}
+                    checked={selectedLines.some(
+                      (item) => item.railwayLineId === line.railwayLineId,
+                    )}
+                    onChange={handleLineChange}
+                  />
+                  {line.lineName}（{line.operatorName}）
+                </label>
+              ))}
           </div>
 
           {/* 選択した路線の一覧 */}

@@ -9,6 +9,7 @@ import CalendarPage from "./pages/CalendarPage";
 import DayDetailPage from "./pages/DayDetailPage";
 import DayEntryPage from "./pages/DayEntryPage";
 import FinanceListPage from "./pages/FinanceListPage";
+import HealthHistoryPage from "./pages/HealthHistoryPage";
 import ProtectedRoute from "./components/ProtectedRoute";
 
 import "./App.css";
@@ -30,6 +31,7 @@ function App() {
           <Route path="/calendar/:date" element={<DayDetailPage />} />
           <Route path="/calendar/:date/edit" element={<DayEntryPage />} />
           <Route path="/finance" element={<FinanceListPage />} />
+          <Route path="/health-history" element={<HealthHistoryPage />} />
         </Route>
       </Routes>
     </BrowserRouter>

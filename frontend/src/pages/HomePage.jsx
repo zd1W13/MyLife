@@ -388,6 +388,8 @@ function HomePage() {
   });
 
   const [financeLoading, setFinanceLoading] = useState(true);
+  const [todayHealth, setTodayHealth] = useState(null);
+  const [showHealth, setShowHealth] = useState(false);
   const [financeError, setFinanceError] = useState("");
 
   useEffect(() => {
@@ -458,7 +460,43 @@ function HomePage() {
       active = false;
     };
   }, [year, month]);
+  // 今日の体重・体脂肪率を取得
+  useEffect(() => {
+    let active = true;
 
+    async function loadTodayHealth() {
+      const now = new Date();
+      const todayDate =
+        `${now.getFullYear()}-` +
+        `${String(now.getMonth() + 1).padStart(2, "0")}-` +
+        `${String(now.getDate()).padStart(2, "0")}`;
+
+      try {
+        const response = await fetch(
+          `http://localhost:8080/api/health/${todayDate}`,
+          { credentials: "include" },
+        );
+
+        if (!response.ok) {
+          throw new Error("体重・体脂肪率の取得に失敗しました。");
+        }
+
+        const data = await response.json();
+
+        if (active) {
+          setTodayHealth(data);
+        }
+      } catch (error) {
+        console.error(error);
+      }
+    }
+
+    loadTodayHealth();
+
+    return () => {
+      active = false;
+    };
+  }, []);
   // 設定された地域の表示
   const locationText =
     preferences.prefecture && preferences.city
@@ -598,11 +636,6 @@ function HomePage() {
 
                 return (
                   <>
-                    <p>
-                      服装の好み：
-                      {preferences.temperaturePreference}
-                    </p>
-
                     <p>👕 トップス：{clothing.tops}</p>
 
                     <p>🧥 羽織り：{clothing.outer}</p>
@@ -726,6 +759,48 @@ function HomePage() {
 
             <Link className="home-link" to="/finance">
               家計簿一覧へ
+            </Link>
+          </section>
+          {/* 今日の体重・体脂肪率 */}
+          <section className="home-card">
+            <div
+              style={{
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "center",
+                marginBottom: "15px",
+              }}
+            >
+              <h3 style={{ margin: 0 }}>今日の体重・体脂肪率</h3>
+
+              <button
+                type="button"
+                className="home-health-toggle"
+                onClick={() => setShowHealth(!showHealth)}
+              >
+                {showHealth ? "非表示" : "表示"}
+              </button>
+            </div>
+
+            <p>
+              体重：
+              {todayHealth?.weightKg == null
+                ? "未登録"
+                : showHealth
+                  ? `${todayHealth.weightKg} kg`
+                  : "••••"}
+            </p>
+
+            <p>
+              体脂肪率：
+              {todayHealth?.bodyFatPercent == null
+                ? "未登録"
+                : showHealth
+                  ? `${todayHealth.bodyFatPercent} %`
+                  : "••••"}
+            </p>
+            <Link className="home-link" to="/health-history">
+              記録一覧・グラフを見る
             </Link>
           </section>
         </div>

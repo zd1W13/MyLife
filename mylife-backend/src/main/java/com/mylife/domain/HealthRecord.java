@@ -14,6 +14,8 @@ public class HealthRecord {
     private Integer userId;
     private LocalDate recordDate;
     private BigDecimal temperature;
+    private BigDecimal weightKg;
+    private BigDecimal bodyFatPercent;
     private String mood;
     private String condition;
     private String note;

@@ -2,6 +2,7 @@
 package com.mylife.controller;
 
 import java.time.LocalDate;
+import java.util.List;
 import java.util.Map;
 
 import org.springframework.format.annotation.DateTimeFormat;
@@ -25,58 +26,65 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 public class HealthRecordController {
 
-    private final HealthRecordService healthRecordService;
-    private final AuthService authService;
+	private final HealthRecordService healthRecordService;
+	private final AuthService authService;
 
-    // 指定した日付の体調記録を取得
-    @GetMapping("/{date}")
-    public ResponseEntity<?> getHealthRecord(
-            @PathVariable
-            @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
-            LocalDate date,
-            Authentication authentication) {
+	// 体重・体脂肪率の記録一覧を取得
+	@GetMapping("/history")
+	public ResponseEntity<List<HealthRecord>> getWeightHistory(
+			Authentication authentication) {
 
-        Integer userId = authService
-                .getUserByLoginId(authentication.getName())
-                .getUserId();
+		Integer userId = authService
+				.getUserByLoginId(authentication.getName())
+				.getUserId();
 
-        HealthRecord record =
-                healthRecordService.getHealthRecord(
-                        userId, date);
+		List<HealthRecord> history = healthRecordService.getWeightHistory(userId);
 
-        // 登録がなければ空のデータを返す
-        if (record == null) {
-            return ResponseEntity.ok(Map.of());
-        }
+		return ResponseEntity.ok(history);
+	}
 
-        return ResponseEntity.ok(record);
-    }
+	// 指定した日付の体調記録を取得
+	@GetMapping("/{date}")
+	public ResponseEntity<?> getHealthRecord(
+			@PathVariable @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date,
+			Authentication authentication) {
 
-    // 体調記録を保存・更新
-    @PutMapping("/{date}")
-    public ResponseEntity<?> saveHealthRecord(
-            @PathVariable
-            @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
-            LocalDate date,
-            @RequestBody HealthRecord input,
-            Authentication authentication) {
+		Integer userId = authService
+				.getUserByLoginId(authentication.getName())
+				.getUserId();
 
-        Integer userId = authService
-                .getUserByLoginId(authentication.getName())
-                .getUserId();
+		HealthRecord record = healthRecordService.getHealthRecord(
+				userId, date);
 
-        try {
-            healthRecordService.saveHealthRecord(
-                    userId, date, input);
+		// 登録がなければ空のデータを返す
+		if (record == null) {
+			return ResponseEntity.ok(Map.of());
+		}
 
-            return ResponseEntity.ok(
-                    Map.of("message", "体調記録を保存しました。")
-            );
+		return ResponseEntity.ok(record);
+	}
 
-        } catch (IllegalArgumentException e) {
-            return ResponseEntity.badRequest().body(
-                    Map.of("message", e.getMessage())
-            );
-        }
-    }
+	// 体調記録を保存・更新
+	@PutMapping("/{date}")
+	public ResponseEntity<?> saveHealthRecord(
+			@PathVariable @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date,
+			@RequestBody HealthRecord input,
+			Authentication authentication) {
+
+		Integer userId = authService
+				.getUserByLoginId(authentication.getName())
+				.getUserId();
+
+		try {
+			healthRecordService.saveHealthRecord(
+					userId, date, input);
+
+			return ResponseEntity.ok(
+					Map.of("message", "体調記録を保存しました。"));
+
+		} catch (IllegalArgumentException e) {
+			return ResponseEntity.badRequest().body(
+					Map.of("message", e.getMessage()));
+		}
+	}
 }

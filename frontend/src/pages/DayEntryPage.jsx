@@ -18,6 +18,8 @@ const newAccount = () => ({
 
 const newHealth = () => ({
   temperature: "",
+  weightKg: "",
+  bodyFatPercent: "",
   mood: "",
   condition: "",
   note: "",
@@ -175,6 +177,9 @@ function DayEntryPage() {
         // MySQLのデータを入力画面用に変換
         const health = {
           temperature: data.temperature == null ? "" : String(data.temperature),
+          weightKg: data.weightKg == null ? "" : String(data.weightKg),
+          bodyFatPercent:
+            data.bodyFatPercent == null ? "" : String(data.bodyFatPercent),
           mood: data.mood || "",
           condition: data.condition || "",
           note: data.note || "",
@@ -389,6 +394,12 @@ function DayEntryPage() {
 
       const healthPayload = {
         temperature: temperatureText === "" ? null : Number(temperatureText),
+        weightKg:
+          form.health.weightKg === "" ? null : Number(form.health.weightKg),
+        bodyFatPercent:
+          form.health.bodyFatPercent === ""
+            ? null
+            : Number(form.health.bodyFatPercent),
         mood: form.health.mood || null,
         condition: form.health.condition || null,
         note: form.health.note || null,
@@ -618,7 +629,31 @@ function DayEntryPage() {
               onChange={(e) => updateHealth("temperature", e.target.value)}
             />
           </label>
+          <label className="day-entry-temperature">
+            体重（kg）
+            <input
+              type="number"
+              min="0.01"
+              max="500"
+              step="0.01"
+              placeholder="例：65.50"
+              value={form.health.weightKg}
+              onChange={(e) => updateHealth("weightKg", e.target.value)}
+            />
+          </label>
 
+          <label className="day-entry-temperature">
+            体脂肪率（%）
+            <input
+              type="number"
+              min="0"
+              max="100"
+              step="0.1"
+              placeholder="例：32.5"
+              value={form.health.bodyFatPercent}
+              onChange={(e) => updateHealth("bodyFatPercent", e.target.value)}
+            />
+          </label>
           <div className="day-entry-radio-group">
             <p>気分</p>
 

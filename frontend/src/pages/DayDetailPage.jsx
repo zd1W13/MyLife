@@ -345,6 +345,16 @@ function DayDetailPage() {
                   ? "なし"
                   : `${dbHealth.temperature}℃`}
               </p>
+              <p>
+                体重：
+                {dbHealth.weightKg == null ? "なし" : `${dbHealth.weightKg}kg`}
+              </p>
+              <p>
+                体脂肪率：
+                {dbHealth.bodyFatPercent == null
+                  ? "なし"
+                  : `${dbHealth.bodyFatPercent}%`}
+              </p>
               <p>気分：{dbHealth.mood || "なし"}</p>
               <p>体調：{dbHealth.condition || "なし"}</p>
               <p>体調メモ：{dbHealth.note || "なし"}</p>

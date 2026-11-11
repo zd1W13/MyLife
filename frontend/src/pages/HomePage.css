@@ -1,10 +1,19 @@
+/* ページ全体 */
 .home-page {
   width: min(1100px, 96%);
   margin: 30px auto;
   padding: 24px;
   align-self: flex-start;
+  background: #eef4ff;
+  font-family: "メイリオ", Meiryo, sans-serif;
+  font-weight: 600;
 }
 
+body:has(.home-page) {
+  background: #eef4ff;
+}
+
+/* ヘッダー */
 .home-header {
   display: flex;
   justify-content: space-between;
@@ -22,6 +31,27 @@
   gap: 20px;
 }
 
+.home-nav button {
+  font: inherit;
+}
+
+.home-nav a,
+.home-nav button {
+  padding: 10px 18px;
+  border-radius: 10px;
+  font-size: 14px;
+  text-decoration: none;
+  background: white;
+  border: 1px solid #dce2ff;
+  color: #4e5fa3;
+  cursor: pointer;
+}
+
+.home-nav button {
+  background: #dce2ff;
+}
+
+/* 文字・リンク */
 .home-page a {
   color: #6578b2;
   text-decoration: none;
@@ -41,6 +71,7 @@
   font-size: 12px;
 }
 
+/* レイアウト */
 .home-grid {
   display: grid;
   grid-template-columns: 1fr 1.2fr;
@@ -55,11 +86,12 @@
   gap: 20px;
 }
 
+/* カード */
 .home-card {
   background: white;
   padding: 22px;
   border-radius: 14px;
-  box-shadow: 0 3px 12px #0000000a;
+  box-shadow: 0 8px 24px rgba(112, 126, 190, 0.15);
 }
 
 .home-card h3 {
@@ -78,14 +110,17 @@
   margin: 12px 0 20px;
 }
 
+/* ボタン */
 .home-link {
   display: inline-block;
   margin-top: 16px;
   padding: 10px 16px;
-  background: #edf0fc;
+  background: #dce2ff;
   border-radius: 8px;
+  color: #4e5fa3;
 }
 
+/* カレンダー */
 .calendar-grid {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
@@ -109,29 +144,6 @@
 .calendar-day.today {
   background: #dce4fa;
   font-weight: bold;
-}
-
-@media (max-width: 700px) {
-  .home-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .home-page {
-    padding: 10px;
-  }
-}
-
-.home-nav button {
-  background: none;
-  border: none;
-  color: #6578b2;
-  font: inherit;
-  cursor: pointer;
-  padding: 0;
-}
-
-.home-nav button:hover {
-  text-decoration: underline;
 }
 
 /* 時間別の天気予報 */
@@ -172,4 +184,57 @@
   margin-top: 12px;
   font-size: 11px;
   color: #999;
+}
+
+/* マウスを乗せたとき */
+.home-nav a:hover,
+.home-nav button:hover,
+.home-page .home-link:hover,
+.home-page .calendar-day:hover {
+  background: #cbd5ff;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* 全画面共通フォント */
+body,
+button,
+input,
+select,
+textarea {
+  font-family: "メイリオ", Meiryo, sans-serif;
+  font-weight: 600;
+}
+
+/* スマホ対応 */
+@media (max-width: 700px) {
+  .home-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .home-page {
+    padding: 10px;
+  }
+}
+
+.home-health-toggle {
+  background: #dce2ff;
+  color: #4e5fa3;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 16px;
+  cursor: pointer;
+}
+
+.home-health-toggle:hover {
+  background: #cbd5ff;
+}
+
+.home-link,
+.home-link:hover {
+  text-decoration: none;
+}
+
+.home-link:hover {
+  background: #cbd5ff;
 }
